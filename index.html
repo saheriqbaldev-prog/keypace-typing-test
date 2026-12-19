@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KeyPace · Typing speed test</title>
+<meta name="description" content="Test your typing speed: words per minute, accuracy, a speed chart and your personal best, in timed or word-count mode.">
+<meta property="og:title" content="KeyPace · Typing speed test">
+<meta property="og:description" content="Words per minute, accuracy, a speed chart and your personal best.">
+<meta property="og:image" content="https://saheriqbaldev-prog.github.io/keypace-typing-test/screenshot.png">
+<meta name="theme-color" content="#f6f3ec">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <a class="brand" href="./"><span class="key" aria-hidden="true">K</span><span>KeyPace</span></a>
+    <div class="modes" id="modes">
+      <div class="group" role="group" aria-label="Test length">
+        <button type="button" data-mode="time" data-n="15">15s</button>
+        <button type="button" data-mode="time" data-n="30">30s</button>
+        <button type="button" data-mode="time" data-n="60">60s</button>
+        <span class="sep" aria-hidden="true"></span>
+        <button type="button" data-mode="words" data-n="25">25 words</button>
+        <button type="button" data-mode="words" data-n="50">50 words</button>
+      </div>
+      <div class="group" role="group" aria-label="Extras">
+        <button type="button" data-opt="punct" aria-pressed="false">, . punctuation</button>
+        <button type="button" data-opt="nums" aria-pressed="false">123 numbers</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="test" id="test">
+      <div class="live" aria-live="off">
+        <span class="big" id="liveMain">30</span>
+        <span class="small" id="liveWpm"></span>
+      </div>
+      <div class="board" id="board" tabindex="-1">
+        <input id="typer" class="typer" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Type the words shown">
+        <div class="words-view"><div class="words" id="words"><span class="caret" id="caret" aria-hidden="true"></span></div></div>
+        <div class="focus-hint" id="focusHint"><span>Click or tap here, or press any key, to start typing</span></div>
+      </div>
+      <div class="actions">
+        <button class="restart" id="restart" type="button" title="Restart (Tab then Enter, or Esc)" aria-label="Restart test">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66M20 4v5h-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+      <p class="hint"><kbd>Tab</kbd> + <kbd>Enter</kbd> or <kbd>Esc</kbd> to restart · <kbd>Ctrl</kbd> + <kbd>Backspace</kbd> deletes a word</p>
+    </section>
+
+    <section class="result" id="result" hidden tabindex="-1" aria-labelledby="resTitle">
+      <h2 id="resTitle" class="sr">Your result</h2>
+      <div class="res-main">
+        <div class="metric"><span>wpm</span><b id="rWpm">0</b><em id="rPb"></em></div>
+        <div class="metric"><span>accuracy</span><b id="rAcc">0%</b></div>
+        <div class="chart-box"><svg id="chart" role="img" aria-label="Speed during the test"></svg>
+          <div class="chart-legend"><span><i class="l-wpm"></i>wpm</span><span><i class="l-raw"></i>raw</span><span><i class="l-err"></i>errors</span></div>
+        </div>
+      </div>
+      <div class="res-sub">
+        <div><span>test</span><b id="rMode"></b></div>
+        <div><span>raw wpm</span><b id="rRaw"></b></div>
+        <div><span>characters</span><b id="rChars" title="correct / incorrect / extra / missed"></b></div>
+        <div><span>time</span><b id="rTime"></b></div>
+        <div><span>personal best</span><b id="rBest"></b></div>
+      </div>
+      <div class="actions"><button class="btn" id="again" type="button">Try again <kbd>Tab</kbd> <kbd>Enter</kbd></button></div>
+    </section>
+  </main>
+
+  <footer class="foot">Built by <a href="https://saheriqbaldev-prog.github.io/">Saher Iqbal</a> · <a href="https://github.com/saheriqbaldev-prog/keypace-typing-test">Source</a> · Best scores stay in this browser</footer>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
